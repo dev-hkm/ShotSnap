@@ -19,6 +19,12 @@ android {
     }
 
     signingConfigs {
+        getByName("debug") {
+            storeFile = file("/home/ubuntu/AndroidProjects/Avapo/app/keystore/avapo-release.jks")
+            storePassword = "avapo-release-2026"
+            keyAlias = "avapo"
+            keyPassword = "avapo-release-2026"
+        }
         create("release") {
             storeFile = file("/home/ubuntu/AndroidProjects/Avapo/app/keystore/avapo-release.jks")
             storePassword = "avapo-release-2026"
