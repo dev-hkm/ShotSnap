@@ -27,5 +27,10 @@ jobs:
         
       - name: Upload to tmpfiles.org
         if: success()
+        id: upload
         run: |
-          curl -s -F "file=@app/build/outputs/apk/release/app-release.apk" https://tmpfiles.org/api/v1/upload | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('data',{}).get('url',''))" | sed 's|/api/v1/download|/dl|' | tee $GITHUB_ENV TMP_URL
+          RESP=$(curl -s --max-time 120 -F "file=@app/build/outputs/apk/release/app-release.apk" https://tmpfiles.org/api/v1/upload)
+          echo "RAW: $RESP"
+          URL=$(echo "$RESP" | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('data',{}).get('url',''))" | sed 's|/api/v1/download|/dl|')
+          echo "URL=$URL"
+          echo "download_url=$URL" >> $GITHUB_OUTPUT
